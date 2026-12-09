@@ -25,21 +25,21 @@ public partial class App : Application
         var collection = new ServiceCollection();
         
         var builder = Host.CreateApplicationBuilder();
-        builder.Configuration.AddUserSecrets(Assembly.GetCallingAssembly());
+        builder.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
         var connectionString = builder.Configuration.GetConnectionString("pgsql");
 
-        collection.AddDbContext<BakeryDbContext>(Options =>
-        Options.UseNpgsql(connectionString));
+        collection.AddDbContext<BakeryDbContext>(options =>
+        options.UseNpgsql(connectionString));
 
-        var serviceProdvider = collection.BuildServiceProvider();
-        var context = serviceProdvider.GetRequiredService<BakeryDbContext>();
+        var serviceProvider = collection.BuildServiceProvider();
+        var context = serviceProvider.GetRequiredService<BakeryDbContext>();
         context.Database.Migrate();
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = new MainWindow
             {
-                
+                DataContext = new MainViewModel(),
             };
         }
         base.OnFrameworkInitializationCompleted();
