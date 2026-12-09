@@ -1,0 +1,14 @@
+using Core.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace Infrastructure.Data;
+
+public class BakeryDbContext(DbContextOptions options) : DbContext(options)
+{
+    public DbSet<Supplier> Suppliers {get; set;}
+    public DbSet<RawMaterial> RawMaterials {get; set;}
+    public DbSet<PostalCode> PostalCodes {get; set;}
+    public DbSet<City> Cities {get; set;}
+    public DbSet<Address> Addresses {get; set;}
+
+}
