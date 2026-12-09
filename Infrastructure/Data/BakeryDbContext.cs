@@ -1,4 +1,5 @@
 using Core.Entities;
+using Infrastructure.Configuration;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
@@ -10,5 +11,10 @@ public class BakeryDbContext(DbContextOptions options) : DbContext(options)
     public DbSet<PostalCode> PostalCodes {get; set;}
     public DbSet<City> Cities {get; set;}
     public DbSet<Address> Addresses {get; set;}
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfiguration(new SupplierConfiguration());
+    }
 
 }
