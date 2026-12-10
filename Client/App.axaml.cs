@@ -1,3 +1,5 @@
+using Core.Interfaces;
+using Infrastructure.Repositories;
 using System.Reflection;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -9,7 +11,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
 
 namespace Client;
 
@@ -30,6 +31,7 @@ public partial class App : Application
 
         collection.AddDbContext<BakeryDbContext>(options =>
         options.UseNpgsql(connectionString));
+        collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
         var serviceProvider = collection.BuildServiceProvider();
         var context = serviceProvider.GetRequiredService<BakeryDbContext>();
