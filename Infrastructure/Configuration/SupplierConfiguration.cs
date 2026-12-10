@@ -18,13 +18,14 @@ public class SupplierConfiguration: IEntityTypeConfiguration<Supplier>
             builder.HasMany(s => s.RawMaterials)
             .WithOne(r => r.Supplier)
             .HasForeignKey(r => r.SupplierId)
+            // Enligt kravet: så tas en leverantör bort sätts råvarans leverantör till NULL 
             .OnDelete(DeleteBehavior.SetNull);
 
             builder.HasMany(s => s.Addresses)
             .WithMany(a => a.Suppliers)
             .UsingEntity("supplieraddresses",
             r => r.HasOne(typeof(Address)).WithMany().HasForeignKey("address_id").OnDelete(DeleteBehavior.Restrict),
-            r => r.HasOne(typeof(Supplier)).WithMany().HasForeignKey("supplier_Id").OnDelete(DeleteBehavior.Cascade));
+            r => r.HasOne(typeof(Supplier)).WithMany().HasForeignKey("supplier_id").OnDelete(DeleteBehavior.Cascade));
 
         }
     }

@@ -223,12 +223,12 @@ namespace Infrastructure.Migrations
                     b.Property<int>("address_id")
                         .HasColumnType("integer");
 
-                    b.Property<int>("supplier_Id")
+                    b.Property<int>("supplier_id")
                         .HasColumnType("integer");
 
-                    b.HasKey("address_id", "supplier_Id");
+                    b.HasKey("address_id", "supplier_id");
 
-                    b.HasIndex("supplier_Id");
+                    b.HasIndex("supplier_id");
 
                     b.ToTable("supplieraddresses");
                 });
@@ -316,7 +316,7 @@ namespace Infrastructure.Migrations
 
                     b.HasOne("Core.Entities.Supplier", null)
                         .WithMany()
-                        .HasForeignKey("supplier_Id")
+                        .HasForeignKey("supplier_id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
