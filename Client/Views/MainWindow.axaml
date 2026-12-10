@@ -12,6 +12,9 @@
     <TabItem Header="Leverantörer">
         <ContentControl Content="{Binding SupplierViewModel}"/>
     </TabItem>
+    <TabItem Header="Råvaror">
+        <ContentControl Content="{Binding RawMaterialViewModel}"/>
+    </TabItem>
 </TabControl>
 
 </Window>
