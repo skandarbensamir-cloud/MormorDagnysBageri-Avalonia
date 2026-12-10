@@ -32,6 +32,8 @@ public partial class App : Application
         collection.AddDbContext<BakeryDbContext>(options =>
         options.UseNpgsql(connectionString));
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+        collection.AddTransient<SupplierViewModel>();
+        collection.AddSingleton<MainViewModel>();
 
         var serviceProvider = collection.BuildServiceProvider();
         var context = serviceProvider.GetRequiredService<BakeryDbContext>();
@@ -41,7 +43,7 @@ public partial class App : Application
         {
             desktop.MainWindow = new MainWindow
             {
-                DataContext = new MainViewModel(),
+                DataContext = serviceProvider.GetRequiredService<MainViewModel>(),
             };
         }
         base.OnFrameworkInitializationCompleted();

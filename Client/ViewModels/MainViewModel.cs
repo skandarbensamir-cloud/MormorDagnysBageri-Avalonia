@@ -1,9 +1,13 @@
+using Client.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Client.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    [ObservableProperty]
-    public partial string Greeting { get; set; } = "Welcome to Avalonia!";
+    public SupplierViewModel SupplierViewModel {get;}
+    public MainViewModel(SupplierViewModel supplierViewModel)
+    {
+        SupplierViewModel = supplierViewModel;
+    }
 }
