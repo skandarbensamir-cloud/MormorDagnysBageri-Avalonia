@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
+             x:Class="Client.Views.RawMaterialView"
+             x:DataType="vm:RawMaterialViewModel">
+
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Råvaror" FontSize="24" FontWeight="Bold"/>
+
+        <ListBox ItemsSource="{Binding RawMaterials}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="dto:RawMaterialListDto">
+                    <StackPanel Orientation="Horizontal" Spacing="20">
+                        <TextBlock Text="{Binding ArticleNumber}"/>
+                        <TextBlock Text="{Binding Name}"/>
+                        <TextBlock Text="{Binding PricePerKg}"/>
+                        <TextBlock Text="{Binding SupplierName}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+</UserControl>
