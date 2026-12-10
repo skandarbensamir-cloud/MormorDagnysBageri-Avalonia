@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
+             x:Class="Client.Views.SupplierView"
+             x:DataType="vm:SupplierViewModel">
+
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Leverantörer" FontSize="24" FontWeight="Bold"/>
+
+        <ListBox ItemsSource="{Binding Suppliers}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="dto:SupplierListDto">
+                    <TextBlock Text="{Binding Name}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+</UserControl>
