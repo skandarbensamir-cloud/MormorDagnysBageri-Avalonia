@@ -32,6 +32,7 @@ public partial class App : Application
         collection.AddDbContext<BakeryDbContext>(options =>
         options.UseNpgsql(connectionString));
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+        collection.AddTransient<RawMaterialViewModel>();
         collection.AddTransient<SupplierViewModel>();
         collection.AddSingleton<MainViewModel>();
 
