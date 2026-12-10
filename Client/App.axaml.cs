@@ -30,7 +30,7 @@ public partial class App : Application
         var connectionString = builder.Configuration.GetConnectionString("pgsql");
 
         collection.AddDbContext<BakeryDbContext>(options =>
-        options.UseNpgsql(connectionString));
+        options.UseNpgsql(connectionString), ServiceLifetime.Transient);
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         collection.AddTransient<RawMaterialViewModel>();
         collection.AddTransient<SupplierViewModel>();
