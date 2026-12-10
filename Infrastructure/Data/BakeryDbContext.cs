@@ -18,6 +18,7 @@ public class BakeryDbContext(DbContextOptions options) : DbContext(options)
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new SupplierConfiguration());
+        modelBuilder.ApplyConfiguration(new RecipeRawMaterialConfiguration());
     }
 
 }
