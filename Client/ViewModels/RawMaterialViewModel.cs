@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using Core.Specifications;
 using System.Linq;
 using System.Threading.Tasks;
 using Client.DTOs;
@@ -12,7 +13,6 @@ namespace Client.ViewModels;
 
 public partial class RawMaterialViewModel : ViewModelBase
 {
-    private readonly IRawMaterialRepository? _repo;
     private readonly IGenericRepository<RawMaterial>? _rawmaterialRepo;
     private readonly IGenericRepository<Supplier>? _supplierRepo;
 
@@ -38,11 +38,10 @@ public partial class RawMaterialViewModel : ViewModelBase
     private RawMaterialListDto? _selectedRawMaterial;
     public RawMaterialViewModel() { } 
 
-    public RawMaterialViewModel(IRawMaterialRepository repo,
+    public RawMaterialViewModel(
     IGenericRepository<RawMaterial> rawMaterialRepo,
     IGenericRepository<Supplier> supplierRepo)
     {
-        _repo = repo;
         _rawmaterialRepo = rawMaterialRepo;
         _supplierRepo = supplierRepo;
         _ = LoadRawMaterials();
@@ -50,7 +49,7 @@ public partial class RawMaterialViewModel : ViewModelBase
     }
     private async Task LoadRawMaterials()
     {
-        var entities = await _repo!.ListWithSupplierAsync();
+        var entities = await _rawmaterialRepo!.ListAsync(new RawMaterialWithSupplierSpecification());
         RawMaterials = new ObservableCollection<RawMaterialListDto>(entities.Select(r => r.MapTo()));
     }
     private async Task LoadSuppliers()
