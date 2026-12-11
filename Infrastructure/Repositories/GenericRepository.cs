@@ -26,6 +26,13 @@ public class GenericRepository<T>(BakeryDbContext context) : IGenericRepository<
     {
         return await context.Set<T>().ToListAsync();
     }
+
+    public async Task<IReadOnlyList<T>> ListAsync(ISpecification<T> spec)
+    {
+        return await SpecificationEvaluator<T>
+        .GetQuery(context.Set<T>().AsNoTracking(), spec)
+        .ToListAsync();
+    }
     public async Task<bool> SaveAllAsync()
     {
         return await context.SaveChangesAsync() > 0;

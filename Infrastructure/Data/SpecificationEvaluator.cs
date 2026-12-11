@@ -6,7 +6,7 @@ namespace Infrastructure.Data;
 
 public class SpecificationEvaluator<T> where T : BaseEntity
 {
-    public static IQueryable<T> Getquery(IQueryable<T> query, ISpecification<T> spec)
+    public static IQueryable<T> GetQuery(IQueryable<T> query, ISpecification<T> spec)
     {
         if (spec.Predicate is not null)
         {
