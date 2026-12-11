@@ -20,7 +20,8 @@
         </ComboBox.ItemTemplate>
         </ComboBox>
         <Button Content="Lägg till" Command="{Binding AddRawMaterialCommand}"/>
-        
+        <Button Content="Uppdatera pris" Command="{Binding UpdatePriceCommand}"/>
+        <Button Content="Uppdatera leverantör" Command="{Binding UpdateSupplierCommand}"/>
     </StackPanel>
         <ListBox ItemsSource="{Binding RawMaterials}" SelectedItem="{Binding SelectedRawMaterial}">
             <ListBox.ItemTemplate>
