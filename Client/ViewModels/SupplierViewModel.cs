@@ -47,7 +47,7 @@ public partial class SupplierViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task DeletSupplier()
+    private async Task DeleteSupplier()
     {
         if (SelectedSupplier is null) return;
 
