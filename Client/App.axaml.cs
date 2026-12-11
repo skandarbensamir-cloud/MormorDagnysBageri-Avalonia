@@ -31,9 +31,8 @@ public partial class App : Application
 
         collection.AddDbContext<BakeryDbContext>(options =>
         options.UseNpgsql(connectionString), ServiceLifetime.Transient);
-        
+
         collection.AddTransient(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-        collection.AddTransient<IRawMaterialRepository, RawMaterialRepository>();
         collection.AddTransient<RawMaterialViewModel>();
         collection.AddTransient<SupplierViewModel>();
         collection.AddSingleton<MainViewModel>();
