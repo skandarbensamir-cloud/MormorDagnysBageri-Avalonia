@@ -29,6 +29,8 @@ public partial class RawMaterialViewModel : ViewModelBase
     private decimal _newPricePerKg;
     [ObservableProperty]
     private SupplierListDto? selectedSupplier;
+    [ObservableProperty]
+    private RawMaterialListDto? _selectedRawMaterial;
     public RawMaterialViewModel() { } 
 
     public RawMaterialViewModel(IRawMaterialRepository repo,
@@ -72,4 +74,21 @@ public partial class RawMaterialViewModel : ViewModelBase
         SelectedSupplier = null;
         await LoadRawMaterials();
     }
+
+    [RelayCommand]
+    private async Task UpdatePrice()
+    {
+        if (SelectedRawMaterial is null) return;
+
+        var rawMaterial = await _rawmaterialRepo!.FindByIdAsync(SelectedRawMaterial.Id);
+        if (rawMaterial is null) return;
+
+        rawMaterial.PricePerKg = NewPricePerKg;
+        _rawmaterialRepo.Update(rawMaterial);
+        await _rawmaterialRepo.SaveAllAsync();
+
+        await LoadRawMaterials();
+    }
+
+    
 }
