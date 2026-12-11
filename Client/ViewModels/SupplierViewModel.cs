@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.Input;
 using System.Linq;
 using System.Threading.Tasks;
 using Client.DTOs;
@@ -6,7 +7,6 @@ using Client.Extensions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Core.Entities;
 using Core.Interfaces;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Client.ViewModels;
 
@@ -16,6 +16,8 @@ public partial class SupplierViewModel : ViewModelBase
     
     [ObservableProperty]
     private ObservableCollection<SupplierListDto> _suppliers = [];
+    [ObservableProperty]
+    private string _newSupplierName = string.Empty;
     public SupplierViewModel() { }
     public SupplierViewModel(IGenericRepository<Supplier> repo)
     {
@@ -29,6 +31,17 @@ public partial class SupplierViewModel : ViewModelBase
         Suppliers = new ObservableCollection<SupplierListDto>(entities.Select(s => s.MapTo()));
     }
 
+    [RelayCommand]
+    private async Task AddSupplier()
+    {
+        if (string.IsNullOrWhiteSpace(NewSupplierName)) return;
 
+        var supplier = new Supplier { Name = NewSupplierName };
+        _repo!.Add(supplier);
+        await _repo.SaveAllAsync();
+
+        NewSupplierName = string.Empty;
+        await LoadSuppliers();
+    }
     
 }
