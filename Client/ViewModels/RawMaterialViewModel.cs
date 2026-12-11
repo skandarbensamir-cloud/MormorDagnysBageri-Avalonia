@@ -52,4 +52,24 @@ public partial class RawMaterialViewModel : ViewModelBase
         Suppliers = new ObservableCollection<SupplierListDto>(entities.Select(s => s.MapTo()));
         
     }
+    [RelayCommand]
+    private async Task AddRawMaterial()
+    {
+        if (string.IsNullOrWhiteSpace(NewArticleNumber) || string.IsNullOrWhiteSpace(NewName)) return;
+
+        var rawMaterial = new RawMaterial
+        {
+            ArticleNumber = NewArticleNumber,
+            Name = NewName,
+            PricePerKg = NewPricePerKg,
+            SupplierId = SelectedSupplier?.Id
+        };
+        _rawmaterialRepo!.Add(rawMaterial);
+        await _rawmaterialRepo.SaveAllAsync();
+        NewArticleNumber = string.Empty;
+        NewName = string.Empty;
+        NewPricePerKg = 0;
+        SelectedSupplier = null;
+        await LoadRawMaterials();
+    }
 }
