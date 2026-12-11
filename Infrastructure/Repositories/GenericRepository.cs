@@ -34,8 +34,6 @@ public class GenericRepository<T>(BakeryDbContext context) : IGenericRepository<
     public void Update(T entity)
     {
         context.Set<T>().Update(entity);
-        // context.Set<T>().Attach(entity);
-        // context.Entry(entity).State = EntityState.Modified;
     }
 
 }
