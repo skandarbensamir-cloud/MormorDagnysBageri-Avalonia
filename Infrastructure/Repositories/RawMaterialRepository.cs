@@ -10,6 +10,7 @@ public class RawMaterialRepository(BakeryDbContext context) : IRawMaterialReposi
     public async Task<IReadOnlyList<RawMaterial>> ListWithSupplierAsync()
     {
         return await context.RawMaterials
+        .AsNoTracking()
         .Include(r => r.Supplier)
         .ToListAsync();
     }
