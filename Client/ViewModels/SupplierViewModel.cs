@@ -18,6 +18,8 @@ public partial class SupplierViewModel : ViewModelBase
     private ObservableCollection<SupplierListDto> _suppliers = [];
     [ObservableProperty]
     private string _newSupplierName = string.Empty;
+    [ObservableProperty]
+    private SupplierListDto? _selectedSupplier;
     public SupplierViewModel() { }
     public SupplierViewModel(IGenericRepository<Supplier> repo)
     {
@@ -41,6 +43,20 @@ public partial class SupplierViewModel : ViewModelBase
         await _repo.SaveAllAsync();
 
         NewSupplierName = string.Empty;
+        await LoadSuppliers();
+    }
+
+    [RelayCommand]
+    private async Task DeletSupplier()
+    {
+        if (SelectedSupplier is null) return;
+
+        var supplier = await _repo!.FindByIdAsync(SelectedSupplier.Id);
+        if (supplier is null) return;
+
+        _repo.Delete(supplier);
+        await _repo.SaveAllAsync();
+
         await LoadSuppliers();
     }
     
