@@ -90,5 +90,18 @@ public partial class RawMaterialViewModel : ViewModelBase
         await LoadRawMaterials();
     }
 
-    
+    [RelayCommand]
+    private async Task UpdateSupplier()
+    {
+        if (SelectedRawMaterial is null || SelectedSupplier is null) return;
+
+        var rawMaterial = await _rawmaterialRepo!.FindByIdAsync(SelectedRawMaterial.Id);
+        if (rawMaterial is null) return;
+
+        rawMaterial.SupplierId = SelectedSupplier.Id;
+        _rawmaterialRepo.Update(rawMaterial);
+        await _rawmaterialRepo.SaveAllAsync();
+
+        await LoadRawMaterials();
+    }
 }
