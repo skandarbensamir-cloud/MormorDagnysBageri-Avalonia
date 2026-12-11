@@ -7,10 +7,10 @@
 
     <StackPanel Margin="20" Spacing="10">
         <TextBlock Text="Leverantörer" FontSize="24" FontWeight="Bold"/>
-<StackPanel Orientation="Horizontal" Spacing="10">
-<TextBox Text="{Binding NewSupplierName}" Width="250" PlaceholderText="Namn på leverantör"/>
-            <Button Content="Ta bort vald" Command="{Binding DeleteSupplierCommand}"/>
-<Button Content="Lägg till" Command="{Binding AddSupplierCommand}"/>
+    <StackPanel Orientation="Horizontal" Spacing="10">
+    <TextBox Text="{Binding NewSupplierName}" Width="250" PlaceholderText="Namn på leverantör"/>
+                <Button Content="Ta bort vald" Command="{Binding DeleteSupplierCommand}"/>
+    <Button Content="Lägg till" Command="{Binding AddSupplierCommand}"/>
 </StackPanel>
         <ListBox ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}">
             <ListBox.ItemTemplate>

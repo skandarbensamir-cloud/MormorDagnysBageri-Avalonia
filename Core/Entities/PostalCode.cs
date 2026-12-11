@@ -1,5 +1,3 @@
-using Core.Entities;
-
 namespace Core.Entities;
 
 public class PostalCode : BaseEntity
