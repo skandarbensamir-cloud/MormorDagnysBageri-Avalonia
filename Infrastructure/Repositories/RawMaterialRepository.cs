@@ -1,6 +1,16 @@
-﻿namespace Infrastructure;
+﻿using Core.Entities;
+using Core.Interfaces;
+using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
-public class RawMaterialRepository
+namespace Infrastructure.Repositories;
+
+public class RawMaterialRepository(BakeryDbContext context) : IRawMaterialRepository
 {
-
+    public async Task<IReadOnlyList<RawMaterial>> ListWithSupplierAsync()
+    {
+        return await context.RawMaterials
+        .Include(r => r.Supplier)
+        .ToListAsync();
+    }
 }
