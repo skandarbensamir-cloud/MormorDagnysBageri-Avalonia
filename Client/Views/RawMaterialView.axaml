@@ -7,7 +7,20 @@
 
     <StackPanel Margin="20" Spacing="10">
         <TextBlock Text="Råvaror" FontSize="24" FontWeight="Bold"/>
-
+    <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBox Text="{Binding NewArticleNumber}" Width="120" PlaceholderText="Artikelnummer"/>
+        <TextBox Text="{Binding NewName}" Width="180" PlaceholderText="Namn"/>
+        <NumericUpDown Value="{Binding NewPricePerKg}" Width="150" Minimum="0" FormatString="0.00"/>
+        <ComboBox ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}"
+        Width="200" PlaceholderText="Välj leverantör">
+        <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="dto:SupplierListDto">
+                <TextBlock Text="{Binding Name}"/>
+            </DataTemplate>
+        </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Button Content="Lägg till" Command="{Binding AddRawMaterialCommand}"/>
+    </StackPanel>
         <ListBox ItemsSource="{Binding RawMaterials}">
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="dto:RawMaterialListDto">
