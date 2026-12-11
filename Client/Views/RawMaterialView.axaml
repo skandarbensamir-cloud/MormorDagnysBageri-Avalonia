@@ -20,8 +20,9 @@
         </ComboBox.ItemTemplate>
         </ComboBox>
         <Button Content="Lägg till" Command="{Binding AddRawMaterialCommand}"/>
+        
     </StackPanel>
-        <ListBox ItemsSource="{Binding RawMaterials}">
+        <ListBox ItemsSource="{Binding RawMaterials}" SelectedItem="{Binding SelectedRawMaterial}">
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="dto:RawMaterialListDto">
                     <StackPanel Orientation="Horizontal" Spacing="20">
