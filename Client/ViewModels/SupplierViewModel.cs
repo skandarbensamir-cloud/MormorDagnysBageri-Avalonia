@@ -37,7 +37,8 @@ public partial class SupplierViewModel : ViewModelBase
     private async Task AddSupplier()
     {
         if (string.IsNullOrWhiteSpace(NewSupplierName)) return;
-
+        if (Suppliers.Any(s => s.Name == NewSupplierName)) return;
+        
         var supplier = new Supplier { Name = NewSupplierName };
         _repo!.Add(supplier);
         await _repo.SaveAllAsync();
