@@ -18,16 +18,22 @@ public partial class RawMaterialViewModel : ViewModelBase
 
     [ObservableProperty]
     private ObservableCollection<RawMaterialListDto> _rawMaterials = [];
+    
     [ObservableProperty]
     private ObservableCollection<SupplierListDto> _suppliers = [];
+    
     [ObservableProperty]
     private string _newArticleNumber = string.Empty;
+    
     [ObservableProperty]
     private string _newName = string.Empty;
+    
     [ObservableProperty]
     private decimal _newPricePerKg;
+    
     [ObservableProperty]
-    private SupplierListDto? selectedSupplier;
+    private SupplierListDto? _selectedSupplier;
+    
     [ObservableProperty]
     private RawMaterialListDto? _selectedRawMaterial;
     public RawMaterialViewModel() { } 
@@ -40,18 +46,17 @@ public partial class RawMaterialViewModel : ViewModelBase
         _rawmaterialRepo = rawMaterialRepo;
         _supplierRepo = supplierRepo;
         _ = LoadRawMaterials();
-        _ = LoadSupplier();
+        _ = LoadSuppliers();
     }
     private async Task LoadRawMaterials()
     {
         var entities = await _repo!.ListWithSupplierAsync();
         RawMaterials = new ObservableCollection<RawMaterialListDto>(entities.Select(r => r.MapTo()));
     }
-    private async Task LoadSupplier()
+    private async Task LoadSuppliers()
     {
         var entities = await _supplierRepo!.ListAllAsync();
         Suppliers = new ObservableCollection<SupplierListDto>(entities.Select(s => s.MapTo()));
-        
     }
     [RelayCommand]
     private async Task AddRawMaterial()
