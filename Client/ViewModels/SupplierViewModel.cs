@@ -16,8 +16,10 @@ public partial class SupplierViewModel : ViewModelBase
     
     [ObservableProperty]
     private ObservableCollection<SupplierListDto> _suppliers = [];
+    
     [ObservableProperty]
     private string _newSupplierName = string.Empty;
+    
     [ObservableProperty]
     private SupplierListDto? _selectedSupplier;
     public SupplierViewModel() { }
