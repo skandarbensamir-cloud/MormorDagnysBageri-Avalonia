@@ -12,6 +12,7 @@ public class RawMaterialRepository(BakeryDbContext context) : IRawMaterialReposi
         return await context.RawMaterials
         .AsNoTracking()
         .Include(r => r.Supplier)
+        .OrderBy(r => r.ArticleNumber)
         .ToListAsync();
     }
 }
