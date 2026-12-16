@@ -35,7 +35,9 @@ public class GenericRepository<T>(BakeryDbContext context) : IGenericRepository<
     }
     public async Task<bool> SaveAllAsync()
     {
-        return await context.SaveChangesAsync() > 0;
+        var result = await context.SaveChangesAsync() > 0;
+        context.ChangeTracker.Clear();
+        return result;
     }
 
     public void Update(T entity)
