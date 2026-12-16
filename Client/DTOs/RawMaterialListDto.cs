@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Client.DTOs;
+﻿namespace Client.DTOs;
 
 public class RawMaterialListDto
 {
