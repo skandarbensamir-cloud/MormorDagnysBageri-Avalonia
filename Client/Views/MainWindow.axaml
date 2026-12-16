@@ -8,7 +8,7 @@
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="Client">
-<TabControl>
+<TabControl SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
     <TabItem Header="Leverantörer">
         <ContentControl Content="{Binding SupplierViewModel}"/>
     </TabItem>
