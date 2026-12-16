@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
 using Core.Interfaces;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Client.ViewModels;
 
@@ -58,6 +59,11 @@ public partial class RawMaterialViewModel : ViewModelBase
         Suppliers = new ObservableCollection<SupplierListDto>(entities.Select(s => s.MapTo()));
     }
 
+    public async Task LoadData()
+    {
+        await LoadRawMaterials();
+        await LoadSuppliers();
+    }
     
     [RelayCommand]
     private async Task AddRawMaterial()
