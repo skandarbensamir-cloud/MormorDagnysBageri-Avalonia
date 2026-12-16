@@ -29,7 +29,7 @@ public partial class SupplierViewModel : ViewModelBase
         _ = LoadSuppliers();
     }
 
-    private async Task LoadSuppliers()
+    public async Task LoadSuppliers()
     {
         var entities = await _repo!.ListAllAsync();
         Suppliers = new ObservableCollection<SupplierListDto>(entities.Select(s => s.MapTo()));

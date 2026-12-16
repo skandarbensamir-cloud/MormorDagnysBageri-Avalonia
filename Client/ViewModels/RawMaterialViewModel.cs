@@ -57,6 +57,8 @@ public partial class RawMaterialViewModel : ViewModelBase
         var entities = await _supplierRepo!.ListAllAsync();
         Suppliers = new ObservableCollection<SupplierListDto>(entities.Select(s => s.MapTo()));
     }
+
+    
     [RelayCommand]
     private async Task AddRawMaterial()
     {
