@@ -13,7 +13,7 @@ namespace Client.ViewModels;
 
 public partial class RawMaterialViewModel : ViewModelBase
 {
-    private readonly IGenericRepository<RawMaterial>? _rawmaterialRepo;
+    private readonly IGenericRepository<RawMaterial>? _rawMaterialRepo;
     private readonly IGenericRepository<Supplier>? _supplierRepo;
 
     [ObservableProperty]
@@ -42,14 +42,14 @@ public partial class RawMaterialViewModel : ViewModelBase
     IGenericRepository<RawMaterial> rawMaterialRepo,
     IGenericRepository<Supplier> supplierRepo)
     {
-        _rawmaterialRepo = rawMaterialRepo;
+        _rawMaterialRepo = rawMaterialRepo;
         _supplierRepo = supplierRepo;
         _ = LoadRawMaterials();
         _ = LoadSuppliers();
     }
     private async Task LoadRawMaterials()
     {
-        var entities = await _rawmaterialRepo!.ListAsync(new RawMaterialWithSupplierSpecification());
+        var entities = await _rawMaterialRepo!.ListAsync(new RawMaterialWithSupplierSpecification());
         RawMaterials = new ObservableCollection<RawMaterialListDto>(entities.Select(r => r.MapTo()));
     }
     private async Task LoadSuppliers()
@@ -76,8 +76,8 @@ public partial class RawMaterialViewModel : ViewModelBase
             PricePerKg = NewPricePerKg,
             SupplierId = SelectedSupplier?.Id
         };
-        _rawmaterialRepo!.Add(rawMaterial);
-        await _rawmaterialRepo.SaveAllAsync();
+        _rawMaterialRepo!.Add(rawMaterial);
+        await _rawMaterialRepo.SaveAllAsync();
         NewArticleNumber = string.Empty;
         NewName = string.Empty;
         NewPricePerKg = 0;
@@ -90,12 +90,12 @@ public partial class RawMaterialViewModel : ViewModelBase
     {
         if (SelectedRawMaterial is null) return;
 
-        var rawMaterial = await _rawmaterialRepo!.FindByIdAsync(SelectedRawMaterial.Id);
+        var rawMaterial = await _rawMaterialRepo!.FindByIdAsync(SelectedRawMaterial.Id);
         if (rawMaterial is null) return;
 
         rawMaterial.PricePerKg = NewPricePerKg;
-        _rawmaterialRepo.Update(rawMaterial);
-        await _rawmaterialRepo.SaveAllAsync();
+        _rawMaterialRepo.Update(rawMaterial);
+        await _rawMaterialRepo.SaveAllAsync();
 
         await LoadRawMaterials();
     }
@@ -105,12 +105,12 @@ public partial class RawMaterialViewModel : ViewModelBase
     {
         if (SelectedRawMaterial is null || SelectedSupplier is null) return;
 
-        var rawMaterial = await _rawmaterialRepo!.FindByIdAsync(SelectedRawMaterial.Id);
+        var rawMaterial = await _rawMaterialRepo!.FindByIdAsync(SelectedRawMaterial.Id);
         if (rawMaterial is null) return;
 
         rawMaterial.SupplierId = SelectedSupplier.Id;
-        _rawmaterialRepo.Update(rawMaterial);
-        await _rawmaterialRepo.SaveAllAsync();
+        _rawMaterialRepo.Update(rawMaterial);
+        await _rawMaterialRepo.SaveAllAsync();
 
         await LoadRawMaterials();
     }

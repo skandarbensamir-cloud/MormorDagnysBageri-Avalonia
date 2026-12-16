@@ -11,7 +11,6 @@ public static class SupplierMapping
         {
             Id = supplier.Id,
             Name = supplier.Name,
-        
-    };
+        };
     }
 }
